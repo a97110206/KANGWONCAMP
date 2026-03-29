@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>학생 일정 관리 캘린더</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="planner-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">School Planner</p>
+          <h1>학생 일정 관리 캘린더</h1>
+          <p class="hero-copy">
+            달력을 중심으로 보고, 오른쪽에서 바로 일정을 추가할 수 있게 주변
+            기능을 단순하게 정리했습니다.
+          </p>
+        </div>
+        <button class="ghost-chip" id="todayButton">오늘</button>
+      </header>
+
+      <nav class="tab-row" aria-label="메인 탭">
+        <button class="tab-button is-active" data-tab-target="calendar">
+          캘린더
+        </button>
+        <button class="tab-button" data-tab-target="overview">과제 · 시험</button>
+        <button class="tab-button" data-tab-target="mypage">마이페이지</button>
+      </nav>
+
+      <main class="page-stack">
+        <section class="tab-panel is-active" data-tab-panel="calendar">
+          <div class="calendar-layout">
+            <section class="surface workspace-panel">
+              <div class="workspace-top">
+                <div>
+                  <p class="section-label">캘린더</p>
+                  <div class="calendar-title-row">
+                    <button class="icon-button" id="prevMonthButton" aria-label="이전 달">
+                      &#8249;
+                    </button>
+                    <h2 id="monthTitle">2026년 3월</h2>
+                    <button class="icon-button" id="nextMonthButton" aria-label="다음 달">
+                      &#8250;
+                    </button>
+                  </div>
+                </div>
+                <div class="view-mode-group">
+                  <button class="mini-chip is-active" data-view-mode="month">월</button>
+                  <button class="mini-chip" data-view-mode="week">주</button>
+                  <button class="mini-chip" data-view-mode="day">일</button>
+                </div>
+              </div>
+
+              <div class="meta-card-row">
+                <article class="meta-card">
+                  <p class="meta-label">선택 날짜</p>
+                  <strong id="selectedDateLabel">3월 5일 목요일</strong>
+                </article>
+                <article class="meta-card">
+                  <p class="meta-label">선택 항목</p>
+                  <strong id="selectedDateCount">0건</strong>
+                </article>
+                <article class="meta-card">
+                  <p class="meta-label">보기 모드</p>
+                  <strong id="viewModeLabel">월</strong>
+                </article>
+              </div>
+
+              <div class="day-name-row" id="dayNameRow"></div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </section>
+
+            <aside class="side-column">
+              <section class="surface selected-panel">
+                <div class="split-head">
+                  <div>
+                    <p class="section-label">선택 날짜</p>
+                    <h3 id="selectedDateHeadline">3월 5일 목요일</h3>
+                  </div>
+                  <span class="muted-count" id="selectedDateBadge">0건</span>
+                </div>
+                <div class="selected-events" id="selectedEvents"></div>
+              </section>
+
+              <section class="surface form-panel">
+                <div class="split-head">
+                  <div>
+                    <p class="section-label">빠른 추가</p>
+                    <h3>일정 추가</h3>
+                  </div>
+                  <button class="ghost-chip small" id="resetFormButton">초기화</button>
+                </div>
+
+                <form id="plannerForm" class="planner-form">
+                  <div class="field-grid field-grid-double">
+                    <label class="field">
+                      <span>분류</span>
+                      <select id="typeInput" name="type">
+                        <option value="일정">일정</option>
+                        <option value="과제">과제</option>
+                        <option value="시험">시험</option>
+                      </select>
+                    </label>
+
+                    <label class="field">
+                      <span>날짜</span>
+                      <input id="dateInput" name="date" type="date" required />
+                    </label>
+                  </div>
+
+                  <div class="field-grid field-grid-double">
+                    <label class="field">
+                      <span>제목</span>
+                      <input
+                        id="titleInput"
+                        name="title"
+                        type="text"
+                        placeholder="예: 영어 단어 복습"
+                        required
+                      />
+                    </label>
+
+                    <label class="field">
+                      <span>시간</span>
+                      <input id="timeInput" name="time" type="time" />
+                    </label>
+                  </div>
+
+                  <label class="field">
+                    <span>메모</span>
+                    <textarea
+                      id="noteInput"
+                      name="note"
+                      rows="4"
+                      placeholder="짧은 메모를 남겨보세요."
+                    ></textarea>
+                  </label>
+
+                  <label class="check-row">
+                    <span>제출 여부</span>
+                    <span class="check-inline">
+                      <input id="submittedInput" name="submitted" type="checkbox" />
+                      제출 완료로 표시
+                    </span>
+                  </label>
+
+                  <button class="primary-button" type="submit" id="submitButton">
+                    저장
+                  </button>
+                </form>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-tab-panel="overview">
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="board-grid">
+            <section class="surface board-panel">
+              <p class="section-label">과제</p>
+              <h3>과제 목록</h3>
+              <div class="item-list" id="taskList"></div>
+            </section>
+
+            <section class="surface board-panel">
+              <p class="section-label">시험</p>
+              <h3>시험 목록</h3>
+              <div class="item-list" id="examList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-tab-panel="mypage">
+          <div class="mypage-grid">
+            <section class="surface info-panel">
+              <p class="section-label">마이페이지</p>
+              <h3>설명이 필요할 때만 간단히 확인하세요.</h3>
+              <p class="hero-copy compact">
+                사용 정보는 길게 두지 않고, 필요한 때만 아래 링크로 짧게 볼 수
+                있게 정리했습니다.
+              </p>
+              <button class="primary-outline" id="toggleGuideButton">
+                간단 설명 보기
+              </button>
+            </section>
+
+            <section class="surface info-panel">
+              <p class="section-label">데이터</p>
+              <h3>테스트용 데이터 초기화</h3>
+              <p class="hero-copy compact">
+                현재 저장된 일정이 많아졌다면 아래 버튼으로 예시 데이터 상태로
+                되돌릴 수 있습니다.
+              </p>
+              <button class="ghost-wide" id="resetDataButton">데이터 초기화</button>
+            </section>
+          </div>
+
+          <section class="surface guide-panel" id="guidePanel">
+            <p class="section-label">간단 설명</p>
+            <h3>플래너는 이렇게 사용하면 됩니다.</h3>
+            <ol class="guide-list">
+              <li>캘린더에서 날짜를 선택하고 오른쪽 입력 폼에서 일정을 저장합니다.</li>
+              <li>과제와 시험은 분류를 선택해 함께 기록하고, 필요하면 메모도 남깁니다.</li>
+              <li>과제 · 시험 탭에서 제출 여부와 D-day를 확인하며 마감을 관리합니다.</li>
+            </ol>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
